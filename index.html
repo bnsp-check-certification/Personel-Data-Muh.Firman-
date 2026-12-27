@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<!-- saved from url=(0077)file:///C:/Users/lenovo/Downloads/Check%20Certification%20-%20BNSP%20(2).html -->
+<html lang="id"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check Certification - BNSP</title>
+    <meta name="description" content="Lembaga independen untuk menjamin mutu kompetensi dan pengakuan tenaga kerja pada seluruh sektor bidang profesi di Indonesia melalui proses sertifikasi kompetensi kerja bagi tenaga kerja, baik yang berasal dari lulusan pelatihan kerja maupun dari pengalaman kerja">
+    <link rel="shortcut icon" href="https://bnsp.go.id/assets/images/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+    <link href="./index_files/css2" rel="stylesheet">
+    <script src="./index_files/3.4.17"></script>
+    <style>
+        :root {
+            --bnsp-orange-start: #E25727;
+            --bnsp-orange-end: #E89135;
+            --bnsp-red: #C0371B;
+            --bnsp-crimson: #d2173f;
+            --bnsp-gold: #EEBE6A;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f9f9f9;
+            color: #1f2937;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        .header__area.sticky {
+            position: sticky;
+            top: 0;
+            background: #ffffff;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            z-index: 50;
+        }
+        .sidebar-toggle-btn {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 5px;
+            width: 36px;
+            height: 36px;
+            cursor: pointer;
+            padding: 4px;
+            border: none;
+            background: transparent;
+        }
+        .sidebar-toggle-btn .line {
+            display: block;
+            height: 2.5px;
+            background-color: #1f2937;
+            border-radius: 2px;
+            transition: all 0.25s ease;
+        }
+        .sidebar-toggle-btn .line:nth-child(1) { width: 26px; }
+        .sidebar-toggle-btn .line:nth-child(2) { width: 20px; }
+        .sidebar-toggle-btn .line:nth-child(3) { width: 26px; }
+        .sidebar-toggle-btn:hover .line {
+            width: 26px;
+            background-color: #E25727;
+        }
+        .cert-search-error {
+            color: #dc2626;
+            font-size: 0.85rem;
+            margin-top: 0.5rem;
+            min-height: 1.25rem;
+            text-align: center;
+            font-weight: 500;
+        }
+        .card-body {
+            padding: 1.5rem 1.75rem 1.75rem;
+        }
+        .cert-head {
+            border-bottom: 1px solid #f1f5f9;
+            padding-bottom: 1.25rem;
+            margin: 0 0 1.25rem 0;
+        }
+        .cert-fields {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.25rem 2rem;
+            margin: 0;
+        }
+        @media (max-width: 640px) {
+            .cert-fields {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            .card-body {
+                padding: 1.25rem;
+            }
+        }
+        .cert-field dt {
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: #6b7280;
+            margin-bottom: 0.3rem;
+        }
+        .cert-field dd {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #111827;
+            margin: 0;
+            line-height: 1.45;
+        }
+        .cert-head .cert-field dd {
+            font-size: 1.35rem;
+            font-weight: 800;
+            letter-spacing: 0.03em;
+            color: #111827;
+        }
+        .cert-duration {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #6b7280;
+        }
+        .cert-status--valid {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: #047857;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 700;
+        }
+        .cert-status--valid::before {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 9999px;
+            background: #10b981;
+        }
+        .cert-footer {
+            margin-top: 1.5rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid #f1f5f9;
+        }
+        .cert-footer-scheme {
+            margin: 0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+        .scheme-trigger {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            color: #C0371B;
+            font-weight: 700;
+            cursor: pointer;
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            padding: 0.45rem 0.9rem;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            transition: all 0.2s ease;
+        }
+        .scheme-trigger:hover {
+            background: #ffedd5;
+            border-color: #fb923c;
+            color: #9a3412;
+        }
+        .cert-unit-table th,
+        .cert-unit-table td {
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .cert-unit-empty {
+            padding: 2rem 1rem;
+            text-align: center;
+            color: #6b7280;
+            font-size: 0.925rem;
+        }
+        .bnsp-spinner {
+            width: 56px;
+            height: 56px;
+            border: 4px solid #fed7aa;
+            border-top-color: #E25727;
+            border-radius: 50%;
+            animation: bnspSpin 0.8s linear infinite;
+        }
+        @keyframes bnspSpin {
+            to { transform: rotate(360deg); }
+        }
+        .bnsp-footer {
+            background-color: #0f172a;
+            background-image: linear-gradient(rgba(12, 20, 38, 0.88), rgba(12, 20, 38, 0.94)), url('https://bnsp.go.id/assets/images/footer/footer.webp');
+            background-size: cover;
+            background-position: center;
+        }
+        .nav-dropdown-wrapper:hover .dropdown-content,
+        .nav-dropdown-wrapper:focus-within .dropdown-content {
+            display: block;
+        }
+        .dropdown-content {
+            display: none;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.-left-4{left:-1rem}.right-0{right:0px}.top-0{top:0px}.top-full{top:100%}.z-10{z-index:10}.z-20{z-index:20}.z-50{z-index:50}.z-\[10001\]{z-index:10001}.z-\[10002\]{z-index:10002}.z-\[1050\]{z-index:1050}.z-\[9999\]{z-index:9999}.mx-auto{margin-left:auto;margin-right:auto}.mb-0{margin-bottom:0px}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.mt-0\.5{margin-top:0.125rem}.mt-2{margin-top:0.5rem}.mt-8{margin-top:2rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-2{height:0.5rem}.h-20{height:5rem}.h-3\.5{height:0.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-\[100dvh\]{height:100dvh}.h-auto{height:auto}.h-full{height:100%}.max-h-\[85vh\]{max-height:85vh}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-20{width:5rem}.w-3\.5{width:0.875rem}.w-32{width:8rem}.w-4{width:1rem}.w-48{width:12rem}.w-5{width:1.25rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-\[300px\]{width:300px}.w-\[320px\]{width:320px}.w-\[540px\]{width:540px}.w-auto{width:auto}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-\[85vw\]{max-width:85vw}.max-w-full{max-width:100%}.max-w-lg{max-width:32rem}.flex-1{flex:1 1 0%}.flex-shrink-0{flex-shrink:0}.border-collapse{border-collapse:collapse}.translate-x-full{--tw-translate-x:100%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-default{cursor:default}.cursor-pointer{cursor:pointer}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-start{justify-content:flex-start}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-y-8{row-gap:2rem}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-t-4{border-top-width:4px}.border-none{border-style:none}.border-\[\#d2173f\]{--tw-border-opacity:1;border-color:rgb(210 23 63 / var(--tw-border-opacity, 1))}.border-gray-100{--tw-border-opacity:1;border-color:rgb(243 244 246 / var(--tw-border-opacity, 1))}.border-gray-200{--tw-border-opacity:1;border-color:rgb(229 231 235 / var(--tw-border-opacity, 1))}.border-white\/10{border-color:rgb(255 255 255 / 0.1)}.border-white\/15{border-color:rgb(255 255 255 / 0.15)}.border-white\/25{border-color:rgb(255 255 255 / 0.25)}.bg-\[\#1F2937\]{--tw-bg-opacity:1;background-color:rgb(31 41 55 / var(--tw-bg-opacity, 1))}.bg-\[\#EEBE6A\]{--tw-bg-opacity:1;background-color:rgb(238 190 106 / var(--tw-bg-opacity, 1))}.bg-\[\#f9f9f9\]{--tw-bg-opacity:1;background-color:rgb(249 249 249 / var(--tw-bg-opacity, 1))}.bg-\[\#fafafa\]{--tw-bg-opacity:1;background-color:rgb(250 250 250 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-black\/15{background-color:rgb(0 0 0 / 0.15)}.bg-black\/50{background-color:rgb(0 0 0 / 0.5)}.bg-black\/60{background-color:rgb(0 0 0 / 0.6)}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-orange-50{--tw-bg-opacity:1;background-color:rgb(255 247 237 / var(--tw-bg-opacity, 1))}.bg-red-50{--tw-bg-opacity:1;background-color:rgb(254 242 242 / var(--tw-bg-opacity, 1))}.bg-transparent{background-color:transparent}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-white\/15{background-color:rgb(255 255 255 / 0.15)}.bg-white\/95{background-color:rgb(255 255 255 / 0.95)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-\[\#E25727\]{--tw-gradient-from:#E25727 var(--tw-gradient-from-position);--tw-gradient-to:rgb(226 87 39 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.to-\[\#E89135\]{--tw-gradient-to:#E89135 var(--tw-gradient-to-position)}.object-contain{object-fit:contain}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.px-10{padding-left:2.5rem;padding-right:2.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-14{padding-top:3.5rem;padding-bottom:3.5rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-14{padding-bottom:3.5rem}.pb-3{padding-bottom:0.75rem}.pb-4{padding-bottom:1rem}.pb-6{padding-bottom:1.5rem}.pb-\[20px\]{padding-bottom:20px}.pl-4{padding-left:1rem}.pl-5{padding-left:1.25rem}.pr-4{padding-right:1rem}.pt-10{padding-top:2.5rem}.pt-12{padding-top:3rem}.pt-2{padding-top:0.5rem}.pt-\[18px\]{padding-top:18px}.text-left{text-align:left}.text-center{text-align:center}.text-justify{text-align:justify}.text-2xl{font-size:1.5rem;line-height:2rem}.text-\[13px\]{font-size:13px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-bold{font-weight:700}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-wide{letter-spacing:0.025em}.text-\[\#C0371B\]{--tw-text-opacity:1;color:rgb(192 55 27 / var(--tw-text-opacity, 1))}.text-\[\#E25727\]{--tw-text-opacity:1;color:rgb(226 87 39 / var(--tw-text-opacity, 1))}.text-\[\#EEBE6A\]{--tw-text-opacity:1;color:rgb(238 190 106 / var(--tw-text-opacity, 1))}.text-\[\#d2173f\]{--tw-text-opacity:1;color:rgb(210 23 63 / var(--tw-text-opacity, 1))}.text-amber-600{--tw-text-opacity:1;color:rgb(217 119 6 / var(--tw-text-opacity, 1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.text-gray-200{--tw-text-opacity:1;color:rgb(229 231 235 / var(--tw-text-opacity, 1))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175 / var(--tw-text-opacity, 1))}.text-gray-500{--tw-text-opacity:1;color:rgb(107 114 128 / var(--tw-text-opacity, 1))}.text-gray-600{--tw-text-opacity:1;color:rgb(75 85 99 / var(--tw-text-opacity, 1))}.text-gray-700{--tw-text-opacity:1;color:rgb(55 65 81 / var(--tw-text-opacity, 1))}.text-gray-800{--tw-text-opacity:1;color:rgb(31 41 55 / var(--tw-text-opacity, 1))}.text-gray-900{--tw-text-opacity:1;color:rgb(17 24 39 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-white\/90{color:rgb(255 255 255 / 0.9)}.placeholder-gray-400::placeholder{--tw-placeholder-opacity:1;color:rgb(156 163 175 / var(--tw-placeholder-opacity, 1))}.opacity-0{opacity:0}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-\[0_8px_16px_-6px_rgba\(0\2c 0\2c 0\2c 0\.2\)\]{--tw-shadow:0 8px 16px -6px rgba(0,0,0,0.2);--tw-shadow-colored:0 8px 16px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.outline-none{outline:2px solid transparent;outline-offset:2px}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-shadow{transition-property:box-shadow;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-150{transition-duration:150ms}.duration-200{transition-duration:200ms}.duration-300{transition-duration:300ms}.ease-in-out{transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1)}.hover\:border-transparent:hover{border-color:transparent}.hover\:bg-\[\#EEBE6A\]:hover{--tw-bg-opacity:1;background-color:rgb(238 190 106 / var(--tw-bg-opacity, 1))}.hover\:bg-black\/25:hover{background-color:rgb(0 0 0 / 0.25)}.hover\:bg-gray-100:hover{--tw-bg-opacity:1;background-color:rgb(243 244 246 / var(--tw-bg-opacity, 1))}.hover\:bg-gray-50:hover{--tw-bg-opacity:1;background-color:rgb(249 250 251 / var(--tw-bg-opacity, 1))}.hover\:bg-white:hover{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.hover\:bg-white\/25:hover{background-color:rgb(255 255 255 / 0.25)}.hover\:text-\[\#E25727\]:hover{--tw-text-opacity:1;color:rgb(226 87 39 / var(--tw-text-opacity, 1))}.hover\:text-\[\#E55039\]:hover{--tw-text-opacity:1;color:rgb(229 80 57 / var(--tw-text-opacity, 1))}.hover\:text-gray-700:hover{--tw-text-opacity:1;color:rgb(55 65 81 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.hover\:opacity-80:hover{opacity:0.8}.hover\:opacity-95:hover{opacity:0.95}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}@media (min-width: 640px){.sm\:block{display:block}.sm\:inline-flex{display:inline-flex}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}}@media (min-width: 768px){.md\:max-w-5xl{max-width:64rem}.md\:flex-row{flex-direction:row}.md\:px-10{padding-left:2.5rem;padding-right:2.5rem}.md\:px-12{padding-left:3rem;padding-right:3rem}.md\:py-4{padding-top:1rem;padding-bottom:1rem}.md\:pl-8{padding-left:2rem}.md\:text-4xl{font-size:2.25rem;line-height:2.5rem}.md\:text-base{font-size:1rem;line-height:1.5rem}}@media (min-width: 1024px){.lg\:block{display:block}.lg\:flex{display:flex}.lg\:hidden{display:none}.lg\:w-1\/2{width:50%}.lg\:w-1\/3{width:33.333333%}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}.lg\:px-10{padding-left:2.5rem;padding-right:2.5rem}.lg\:px-8{padding-left:2rem;padding-right:2rem}.lg\:pr-12{padding-right:3rem}.lg\:text-right{text-align:right}}</style></head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="relative z-50">
+        <!-- Top White Header -->
+        <div class="header__area bg-white z-20 transition-shadow duration-200 sticky" id="header-sticky">
+            <div class="max-w-full flex flex-wrap items-center justify-between px-4 sm:px-6 lg:px-10 py-2.5">
+                <!-- Logo BNSP (dengan fallback berjenjang ke SVG inline) -->
+                <div class="flex items-center">
+                    <a class="logo inline-flex items-center" href="https://bnsp.go.id/" target="_blank" rel="noopener noreferrer" aria-label="Beranda BNSP">
+                        <img id="header-bnsp-logo" style="width: 165px; height: auto; max-height: 62px; object-fit: contain;" src="./index_files/Logo_Badan_Nasional_Sertifikasi_Profesi.png" alt="Logo BNSP" width="300" height="114" onerror="handleBnspLogoFallback(this, 'dark')">
+                        <span class="bnsp-svg-fallback hidden items-center" aria-label="Logo BNSP">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 110" width="165" height="52" role="img" aria-label="BNSP Badan Nasional Sertifikasi Profesi">
+                                <g transform="translate(8,8)">
+                                    <rect x="6" y="16" width="52" height="46" rx="2" fill="#000000"></rect>
+                                    <circle cx="32" cy="30" r="8" fill="#FACC15"></circle>
+                                    <path d="M5,32 L32,56 L78,4 L74,0 L32,44 L14,25 Z" fill="#DC2626"></path>
+                                    <path d="M4,86 C14,68 24,56 38,56 C52,56 58,64 58,76 L50,76 C50,67 45,63 36,63 C25,63 17,74 10,88 Z" fill="#F59E0B"></path>
+                                </g>
+                                <text x="98" y="66" font-family="Georgia, 'Times New Roman', serif" font-size="56" font-weight="400" fill="#111111" letter-spacing="2">BNSP</text>
+                                <text x="98" y="92" font-family="Arial, Helvetica, sans-serif" font-size="14.2" font-weight="700" fill="#222222" letter-spacing="0.4">BADAN NASIONAL SERTIFIKASI PROFESI</text>
+                            </svg>
+                        </span>
+                    </a>
+                </div>
+
+                <!-- Right Controls: Login Dropdown & Mobile Hamburger -->
+                <div class="flex items-center justify-end gap-3">
+                    <div class="hidden lg:flex lg:items-center">
+                        <div class="relative z-50" id="login-dropdown-container">
+                            <button type="button" id="login-dropdown-btn" class="flex items-center gap-1.5 text-sm font-bold text-gray-700 hover:text-[#E55039] transition-colors px-3 py-2 rounded-lg hover:bg-gray-50" aria-expanded="false" aria-haspopup="true">
+                                <span>Login</span>
+                                <svg id="login-dropdown-icon" class="w-3.5 h-3.5 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div id="login-dropdown-menu" class="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-xl border border-gray-200 py-1.5 z-50 hidden">
+                                <a href="https://sisfo.bnsp.go.id/login" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-4 py-2.5 text-sm text-gray-700 font-medium hover:bg-gray-50 hover:text-[#E55039] transition-colors">
+                                    <span>Sisfo Lama</span>
+                                    <svg class="w-3.5 h-3.5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                </a>
+                                <a href="https://bnsp.go.id/sisfo/th3w3b4dm1n" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between px-4 py-2.5 text-sm text-gray-700 font-medium hover:bg-gray-50 hover:text-[#E55039] transition-colors">
+                                    <span>Sisfo Baru</span>
+                                    <svg class="w-3.5 h-3.5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Toggle -->
+                    <div class="lg:hidden">
+                        <button type="button" class="sidebar-toggle-btn" id="sidebar-toggle" aria-label="Buka menu navigasi">
+                            <span class="line"></span>
+                            <span class="line"></span>
+                            <span class="line"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Orange Gradient Navigation Bar (Desktop) -->
+        <div class="bg-gradient-to-r from-[#E25727] to-[#E89135] hidden lg:block px-10 relative z-10" id="header-sticky-red">
+            <nav aria-label="Navigasi Utama">
+                <div class="flex items-center gap-6 justify-start py-2">
+                    <a href="https://bnsp.go.id/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 text-white font-bold text-sm hover:underline py-1.5">
+                        <svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                        </svg>
+                        <span>Beranda</span>
+                    </a>
+
+                    <div class="nav-dropdown-wrapper relative flex items-center gap-1.5 font-medium cursor-pointer py-1.5">
+                        <svg class="w-5 h-5 flex-shrink-0 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z"></path>
+                        </svg>
+                        <button type="button" class="text-white font-bold text-sm focus:outline-none">Profil</button>
+                        <div class="dropdown-content absolute top-full -left-4 pt-2 z-[9999] cursor-default text-gray-900">
+                            <div class="bg-white w-[300px] shadow-2xl rounded-2xl p-3 border border-gray-100 relative">
+                                <div class="bg-[#fafafa] rounded-xl p-3 border border-gray-100 flex flex-col gap-1">
+                                    <a href="https://bnsp.go.id/profil/detail/rencana-strategis-2023-2028" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-lg text-[13px] font-bold text-gray-800 hover:bg-white hover:text-[#E55039] transition-colors">Rencana Strategis 2023-2028</a>
+                                    <a href="https://bnsp.go.id/profil/detail/tugas-dan-fungsi" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-lg text-[13px] font-bold text-gray-800 hover:bg-white hover:text-[#E55039] transition-colors">Tugas dan Fungsi</a>
+                                    <a href="https://bnsp.go.id/profil/detail/organisasi-bnsp" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-lg text-[13px] font-bold text-gray-800 hover:bg-white hover:text-[#E55039] transition-colors">Keanggotaan BNSP</a>
+                                    <a href="https://bnsp.go.id/profil/detail/pembentukan-bnsp" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-lg text-[13px] font-bold text-gray-800 hover:bg-white hover:text-[#E55039] transition-colors">Pembentukan BNSP</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="nav-dropdown-wrapper relative flex items-center gap-1.5 font-medium cursor-pointer py-1.5">
+                        <svg class="w-5 h-5 flex-shrink-0 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <button type="button" class="text-white font-bold text-sm focus:outline-none">Informasi Publik</button>
+                        <div class="dropdown-content absolute top-full -left-4 pt-2 z-[9999] cursor-default text-gray-900">
+                            <div class="bg-white w-[540px] shadow-2xl rounded-2xl p-3 border border-gray-100 grid grid-cols-2 gap-2">
+                                <div class="bg-[#fafafa] rounded-xl p-3 border border-gray-100 flex flex-col gap-1">
+                                    <a href="https://bnsp.go.id/informasi-publik?category=Informasi%20Hukum" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-lg text-[13px] font-bold text-gray-800 hover:bg-white hover:text-[#E55039] transition-colors">Informasi Hukum</a>
+                                    <a href="https://bnsp.go.id/informasi-publik?category=Kelembagaan%20LSP" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-lg text-[13px] font-bold text-gray-800 hover:bg-white hover:text-[#E55039] transition-colors">Kelembagaan LSP</a>
+                                    <a href="https://bnsp.go.id/informasi-publik?category=Pedoman%20dan%20Peraturan" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-lg text-[13px] font-bold text-gray-800 hover:bg-white hover:text-[#E55039] transition-colors">Pedoman dan Peraturan</a>
+                                    <a href="https://bnsp.go.id/informasi-publik?category=Pengumuman" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-lg text-[13px] font-bold text-gray-800 hover:bg-white hover:text-[#E55039] transition-colors">Pengumuman</a>
+                                    <a href="https://bnsp.go.id/informasi-publik?category=Program%20PSKK" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-lg text-[13px] font-bold text-gray-800 hover:bg-white hover:text-[#E55039] transition-colors">Program PSKK</a>
+                                </div>
+                                <div class="bg-[#fafafa] rounded-xl p-3 border border-gray-100 flex flex-col gap-1">
+                                    <a href="https://bnsp.go.id/informasi-publik?category=Sertifikasi%20Kompetensi" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-lg text-[13px] font-bold text-gray-800 hover:bg-white hover:text-[#E55039] transition-colors">Sertifikasi Kompetensi</a>
+                                    <a href="https://bnsp.go.id/informasi-publik?category=Sistem%20Informasi" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-lg text-[13px] font-bold text-gray-800 hover:bg-white hover:text-[#E55039] transition-colors">Sistem Informasi</a>
+                                    <a href="https://bnsp.go.id/informasi-publik?category=Surat%20Edaran" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-lg text-[13px] font-bold text-gray-800 hover:bg-white hover:text-[#E55039] transition-colors">Surat Edaran</a>
+                                    <a href="https://bnsp.go.id/informasi-publik?category=Surat%20Keputusan" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-lg text-[13px] font-bold text-gray-800 hover:bg-white hover:text-[#E55039] transition-colors">Surat Keputusan</a>
+                                    <a href="https://bnsp.go.id/informasi-publik?category=Surat%20Pemberitahuan" target="_blank" rel="noopener noreferrer" class="block px-3 py-2 rounded-lg text-[13px] font-bold text-gray-800 hover:bg-white hover:text-[#E55039] transition-colors">Surat Pemberitahuan</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="https://bnsp.go.id/berita/more" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 text-white font-bold text-sm hover:underline py-1.5">
+                        <svg class="w-5 h-5 flex-shrink-0 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path>
+                        </svg>
+                        <span>Berita</span>
+                    </a>
+
+                    <a href="https://ppid.bnsp.go.id/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 text-white font-bold text-sm hover:underline py-1.5">
+                        <span class="inline-flex items-center justify-center w-5 h-5 flex-shrink-0" aria-hidden="true">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="12" cy="12" r="10" stroke="#FFFFFF" stroke-width="2"></circle>
+                                <path d="M12 10V16" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path>
+                                <circle cx="12" cy="7.2" r="1.2" fill="#FFFFFF"></circle>
+                                <path d="M8.5 14.5L7 17.5M15.5 14.5L17 17.5" stroke="#EEBE6A" stroke-width="1.6" stroke-linecap="round"></path>
+                            </svg>
+                        </span>
+                        <span>PPID</span>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Mobile Overlay & Sidebar -->
+    <div id="mobile-overlay" class="fixed inset-0 bg-black/60 z-[10001] hidden opacity-0 transition-opacity duration-300 ease-in-out backdrop-blur-sm cursor-pointer"></div>
+
+    <aside id="mobile-sidebar" class="fixed top-0 right-0 h-[100dvh] w-[320px] max-w-[85vw] bg-gradient-to-br from-[#E25727] to-[#E89135] z-[10002] transform translate-x-full transition-transform duration-300 ease-in-out flex flex-col shadow-2xl overflow-hidden" aria-label="Menu Mobile">
+        <div class="relative z-10 flex flex-col h-full overflow-y-auto">
+            <div class="flex items-center justify-between p-5 pb-4 border-b border-white/15">
+                <a href="https://bnsp.go.id/" target="_blank" rel="noopener noreferrer" class="block bg-white/95 rounded-lg px-2.5 py-1.5 shadow-sm">
+                    <img src="./index_files/Logo_Badan_Nasional_Sertifikasi_Profesi.png" alt="Logo BNSP" width="300" height="114" class="w-32 h-auto object-contain" onerror="handleBnspLogoFallback(this, 'dark')">
+                    <span class="bnsp-svg-fallback hidden items-center" aria-label="Logo BNSP">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 110" width="128" height="40">
+                            <g transform="translate(8,8)">
+                                <rect x="6" y="16" width="52" height="46" rx="2" fill="#000000"></rect>
+                                <circle cx="32" cy="30" r="8" fill="#FACC15"></circle>
+                                <path d="M5,32 L32,56 L78,4 L74,0 L32,44 L14,25 Z" fill="#DC2626"></path>
+                                <path d="M4,86 C14,68 24,56 38,56 C52,56 58,64 58,76 L50,76 C50,67 45,63 36,63 C25,63 17,74 10,88 Z" fill="#F59E0B"></path>
+                            </g>
+                            <text x="98" y="66" font-family="Georgia, serif" font-size="56" fill="#111111" letter-spacing="2">BNSP</text>
+                            <text x="98" y="92" font-family="Arial, sans-serif" font-size="14.2" font-weight="700" fill="#222222" letter-spacing="0.4">BADAN NASIONAL SERTIFIKASI PROFESI</text>
+                        </svg>
+                    </span>
+                </a>
+                <button id="close-sidebar-btn" type="button" aria-label="Tutup menu" class="flex items-center justify-center w-9 h-9 rounded-full bg-black/15 border border-white/25 text-white hover:bg-black/25 transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <nav class="flex-1 px-6 pt-2 pb-6 flex flex-col justify-between">
+                <ul class="flex flex-col text-white font-bold text-sm tracking-wide">
+                    <li class="border-b border-white/15">
+                        <a href="https://bnsp.go.id/" target="_blank" rel="noopener noreferrer" class="block py-4 hover:opacity-80 transition-opacity">BERANDA</a>
+                    </li>
+                    <li class="border-b border-white/15">
+                        <button type="button" class="w-full flex items-center justify-between py-4 text-left sidebar-dropdown-toggle" data-target="sidebar-profil-menu" data-toggle-icon="sidebar-profil-icon" aria-expanded="false">
+                            <span>PROFIL</span>
+                            <svg id="sidebar-profil-icon" class="w-5 h-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                        </button>
+                        <ul class="hidden flex-col pb-3 pl-4 text-[13px] font-semibold text-white/90" id="sidebar-profil-menu">
+                            <li class="border-t border-white/10"><a href="https://bnsp.go.id/profil/detail/rencana-strategis-2023-2028" target="_blank" rel="noopener noreferrer" class="block py-2.5 hover:text-white">RENCANA STRATEGIS 2023-2028</a></li>
+                            <li class="border-t border-white/10"><a href="https://bnsp.go.id/profil/detail/tugas-dan-fungsi" target="_blank" rel="noopener noreferrer" class="block py-2.5 hover:text-white">TUGAS DAN FUNGSI</a></li>
+                            <li class="border-t border-white/10"><a href="https://bnsp.go.id/profil/detail/organisasi-bnsp" target="_blank" rel="noopener noreferrer" class="block py-2.5 hover:text-white">KEANGGOTAAN BNSP</a></li>
+                            <li class="border-t border-white/10"><a href="https://bnsp.go.id/profil/detail/pembentukan-bnsp" target="_blank" rel="noopener noreferrer" class="block py-2.5 hover:text-white">PEMBENTUKAN BNSP</a></li>
+                        </ul>
+                    </li>
+                    <li class="border-b border-white/15">
+                        <button type="button" class="w-full flex items-center justify-between py-4 text-left sidebar-dropdown-toggle" data-target="sidebar-informasi-menu" data-toggle-icon="sidebar-informasi-icon" aria-expanded="false">
+                            <span>INFORMASI PUBLIK</span>
+                            <svg id="sidebar-informasi-icon" class="w-5 h-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                        </button>
+                        <ul class="hidden flex-col pb-3 pl-4 text-[13px] font-semibold text-white/90" id="sidebar-informasi-menu">
+                            <li class="border-t border-white/10"><a href="https://bnsp.go.id/informasi-publik?category=Informasi%20Hukum" target="_blank" rel="noopener noreferrer" class="block py-2.5 hover:text-white">INFORMASI HUKUM</a></li>
+                            <li class="border-t border-white/10"><a href="https://bnsp.go.id/informasi-publik?category=Kelembagaan%20LSP" target="_blank" rel="noopener noreferrer" class="block py-2.5 hover:text-white">KELEMBAGAAN LSP</a></li>
+                            <li class="border-t border-white/10"><a href="https://bnsp.go.id/informasi-publik?category=Pedoman%20dan%20Peraturan" target="_blank" rel="noopener noreferrer" class="block py-2.5 hover:text-white">PEDOMAN DAN PERATURAN</a></li>
+                            <li class="border-t border-white/10"><a href="https://bnsp.go.id/informasi-publik?category=Pengumuman" target="_blank" rel="noopener noreferrer" class="block py-2.5 hover:text-white">PENGUMUMAN</a></li>
+                            <li class="border-t border-white/10"><a href="https://bnsp.go.id/informasi-publik?category=Program%20PSKK" target="_blank" rel="noopener noreferrer" class="block py-2.5 hover:text-white">PROGRAM PSKK</a></li>
+                            <li class="border-t border-white/10"><a href="https://bnsp.go.id/informasi-publik?category=Sertifikasi%20Kompetensi" target="_blank" rel="noopener noreferrer" class="block py-2.5 hover:text-white">SERTIFIKASI KOMPETENSI</a></li>
+                            <li class="border-t border-white/10"><a href="https://bnsp.go.id/informasi-publik?category=Sistem%20Informasi" target="_blank" rel="noopener noreferrer" class="block py-2.5 hover:text-white">SISTEM INFORMASI</a></li>
+                            <li class="border-t border-white/10"><a href="https://bnsp.go.id/informasi-publik?category=Surat%20Edaran" target="_blank" rel="noopener noreferrer" class="block py-2.5 hover:text-white">SURAT EDARAN</a></li>
+                            <li class="border-t border-white/10"><a href="https://bnsp.go.id/informasi-publik?category=Surat%20Keputusan" target="_blank" rel="noopener noreferrer" class="block py-2.5 hover:text-white">SURAT KEPUTUSAN</a></li>
+                            <li class="border-t border-white/10"><a href="https://bnsp.go.id/informasi-publik?category=Surat%20Pemberitahuan" target="_blank" rel="noopener noreferrer" class="block py-2.5 hover:text-white">SURAT PEMBERITAHUAN</a></li>
+                        </ul>
+                    </li>
+                    <li class="border-b border-white/15">
+                        <a href="https://bnsp.go.id/berita/more" target="_blank" rel="noopener noreferrer" class="block py-4 hover:opacity-80 transition-opacity">BERITA</a>
+                    </li>
+                    <li class="border-b border-white/15">
+                        <a href="https://bnsp.go.id/galeri" target="_blank" rel="noopener noreferrer" class="block py-4 hover:opacity-80 transition-opacity">GALERI</a>
+                    </li>
+                    <li>
+                        <a href="https://ppid.bnsp.go.id/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2 py-4 hover:opacity-80 transition-opacity">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="10" stroke="#FFFFFF" stroke-width="2"></circle>
+                                <path d="M12 10V16" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"></path>
+                                <circle cx="12" cy="7.2" r="1.2" fill="#FFFFFF"></circle>
+                            </svg>
+                            <span>PPID</span>
+                        </a>
+                    </li>
+                </ul>
+                <div class="mt-8 flex flex-col gap-2">
+                    <a href="https://sisfo.bnsp.go.id/login" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-6 py-3 bg-white/15 hover:bg-white/25 border border-white/25 rounded-xl text-white font-bold text-sm transition-all shadow-sm">
+                        Sisfo Lama
+                    </a>
+                    <a href="https://bnsp.go.id/sisfo/th3w3b4dm1n" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-6 py-3 bg-white/15 hover:bg-white/25 border border-white/25 rounded-xl text-white font-bold text-sm transition-all shadow-sm">
+                        Sisfo Baru
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+        <section class="check-certification-page bg-[#f9f9f9] border-b border-gray-100 pt-10 pb-14">
+            <div class="max-w-4xl md:max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <!-- Title -->
+                <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 text-center leading-tight mb-8">
+                    Sistem Verifikasi Sertifikat<br class="hidden sm:block"> Kompetensi Kerja
+                </h1>
+
+                <!-- Search Form -->
+                <form id="cert-search-form" class="max-w-2xl mx-auto mb-6" novalidate="">
+                    <label class="sr-only" for="nomor_blanko_or_sertifikat">Nomor blanko atau nomor sertifikat</label>
+                    <div class="flex shadow-[0_8px_16px_-6px_rgba(0,0,0,0.2)] rounded-full overflow-hidden bg-white border border-gray-100">
+                        <input type="text" name="nomor_blanko_or_sertifikat" id="nomor_blanko_or_sertifikat" class="flex-1 bg-white pl-5 md:pl-8 pr-4 py-3.5 md:py-4 text-sm md:text-base text-gray-700 outline-none border-none placeholder-gray-400" placeholder="Masukkan No. Blangko / Sertifikat" maxlength="255" autocomplete="on" value="11112073" aria-invalid="false">
+                        <button type="submit" id="search-submit-btn" aria-label="Cari sertifikat" class="search-btn px-6 md:px-10 flex items-center justify-center text-white bg-gradient-to-r from-[#E25727] to-[#E89135] hover:opacity-95 transition-opacity duration-150 border-none outline-none cursor-pointer" aria-busy="false">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <p id="cert-search-error" class="cert-search-error" role="alert"></p>
+                </form>
+
+                <!-- Toggle Info Callouts -->
+                <div class="flex justify-center mb-6">
+                    <button type="button" id="toggle-info-btn" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-gray-500 hover:text-[#E25727] transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span id="toggle-info-label">Tampilkan Informasi Sistem Verifikasi</span>
+                    </button>
+                </div>
+
+                <!-- Info Callouts -->
+                <div id="info-callouts" class="info-callouts max-w-3xl mx-auto space-y-3 mb-8 hidden">
+                    <div class="flex gap-3 p-4 bg-white rounded-xl border border-gray-100 shadow-sm">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-red-50 flex items-center justify-center mt-0.5">
+                            <svg class="w-4 h-4 text-[#C0371B]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <p class="text-sm text-gray-600 leading-relaxed mb-0">
+                            Sistem ini dirancang untuk memastikan keaslian Sertifikat Kompetensi Kerja yang dikeluarkan oleh BNSP dalam upaya mendukung transparansi dan akuntabilitas dalam proses sertifikasi kompetensi kerja. Pencarian mencakup sertifikat elektronik dan sertifikat fisik yang tercatat dalam sistem.
+                        </p>
+                    </div>
+                    <div class="flex gap-3 p-4 bg-white rounded-xl border border-gray-100 shadow-sm">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-blue-50 flex items-center justify-center mt-0.5">
+                            <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                            </svg>
+                        </div>
+                        <p class="text-sm text-gray-600 leading-relaxed mb-0">
+                            Masukkan <strong>Nomor Blanko</strong> atau <strong>Nomor Sertifikat</strong> pada fitur pencarian di atas. Sistem akan menampilkan detail sertifikat beserta status validitasnya.
+                        </p>
+                    </div>
+                    <div class="flex gap-3 p-4 bg-white rounded-xl border border-gray-100 shadow-sm">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-lg bg-amber-50 flex items-center justify-center mt-0.5">
+                            <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.082 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                            </svg>
+                        </div>
+                        <p class="text-sm text-gray-600 leading-relaxed mb-0">
+                            Data sertifikat lama diinput atau dimigrasikan secara mandiri oleh LSP. Jika belum ditemukan, mohon hubungi <strong>LSP penerbit sertifikat</strong> untuk verifikasi mandiri.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Results Container -->
+                <div class="results-wrap w-full mt-2" aria-live="polite">
+                    <!-- Loading State -->
+                    <div id="state-loading" class="loading hidden">
+                        <div class="flex flex-col items-center justify-center py-14 bg-white border border-gray-200 rounded-2xl shadow-sm">
+                            <div class="bnsp-spinner mb-5" role="status" aria-label="Memuat"></div>
+                            <h6 class="text-gray-600 font-medium text-base">Sedang mencari data sertifikasi...</h6>
+                        </div>
+                    </div>
+
+                    <!-- Not Found State -->
+                    <div id="state-not-found" class="not-found hidden">
+                        <div class="flex flex-col items-center justify-center py-14 px-6 bg-white border border-gray-200 rounded-2xl shadow-sm text-center">
+                            <div class="w-20 h-20 rounded-full bg-orange-50 flex items-center justify-center mb-4">
+                                <svg class="w-10 h-10 text-[#E25727]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <h6 class="text-gray-700 font-semibold text-base max-w-lg mb-4">
+                                Sertifikat yang dicari tidak ditemukan, mohon hubungi LSP penerbit untuk verifikasi mandiri.
+                            </h6>
+                            <button type="button" id="restore-default-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-gradient-to-r from-[#E25727] to-[#E89135] text-white text-sm font-semibold hover:opacity-95 transition-opacity">
+                                Tampilkan Data 11112073
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Certification Data Card -->
+                    <div id="state-result" class="certification-data">
+                        <div class="bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden">
+                            <div class="bg-gradient-to-br from-[#E25727] to-[#E89135] px-6 py-4 flex items-center justify-between gap-4">
+                                <h2 class="text-white font-bold text-lg mb-0">Data Pemegang Sertifikat</h2>
+                                <!-- Mini BNSP badge inside card header -->
+                                <span class="hidden sm:inline-flex items-center gap-1.5 bg-white/95 px-2.5 py-1 rounded-md shadow-sm">
+                                    <img src="./index_files/Logo_Badan_Nasional_Sertifikasi_Profesi.png" alt="BNSP" class="h-5 w-auto object-contain" onerror="handleBnspLogoFallback(this, 'dark')">
+                                    <span class="bnsp-svg-fallback hidden items-center" aria-label="BNSP">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 110" height="18">
+                                            <g transform="translate(8,8)">
+                                                <rect x="6" y="16" width="52" height="46" rx="2" fill="#000000"></rect>
+                                                <circle cx="32" cy="30" r="8" fill="#FACC15"></circle>
+                                                <path d="M5,32 L32,56 L78,4 L74,0 L32,44 L14,25 Z" fill="#DC2626"></path>
+                                                <path d="M4,86 C14,68 24,56 38,56 C52,56 58,64 58,76 L50,76 C50,67 45,63 36,63 C25,63 17,74 10,88 Z" fill="#F59E0B"></path>
+                                            </g>
+                                            <text x="98" y="66" font-family="Georgia, serif" font-size="56" fill="#111111" letter-spacing="2">BNSP</text>
+                                            <text x="98" y="92" font-family="Arial, sans-serif" font-size="14.2" font-weight="700" fill="#222222" letter-spacing="0.4">BADAN NASIONAL SERTIFIKASI PROFESI</text>
+                                        </svg>
+                                    </span>
+                                </span>
+                            </div>
+                            <div class="card-body">
+                                <dl class="cert-head">
+                                    <div class="cert-field">
+                                        <dt>Nomor Blanko</dt>
+                                        <dd id="cert-blanko">11112073</dd>
+                                    </div>
+                                </dl>
+                                <dl class="cert-fields">
+                                    <div class="cert-field">
+                                        <dt>Nama</dt>
+                                        <dd id="cert-nama">Muh. Firman</dd>
+                                    </div>
+                                    <div class="cert-field">
+                                        <dt>LSP</dt>
+                                        <dd id="cert-lsp">Ppsdm Esdm Pengembangan Las</dd>
+                                    </div>
+                                    <div class="cert-field">
+                                        <dt>Tanggal Masa Berlaku</dt>
+                                        <dd id="cert-masa">20-11-2026 s/d 20-11-2029<br><span class="cert-duration">(3 Tahun)</span></dd>
+                                    </div>
+                                    <div class="cert-field">
+                                        <dt>Status Sertifikat</dt>
+                                        <dd><span id="cert-status" class="cert-status--valid">Berlaku</span></dd>
+                                    </div>
+                                </dl>
+                                <div class="cert-footer">
+                                    <dl class="cert-footer-scheme">
+                                        <div class="cert-field">
+                                            <dt>Skema</dt>
+                                            <dd id="cert-skema" class="text-gray-900">Juru Las Smaw-Gtaw 6G Up/PF</dd>
+                                        </div>
+                                        <button type="button" id="open-unit-modal-btn" class="scheme-trigger">
+                                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                            </svg>
+                                            <span>Lihat Unit Skema</span>
+                                        </button>
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Unit Skema Modal -->
+    <div id="unit-modal" class="unit-modal fixed inset-0 z-[1050] items-center justify-center p-4 hidden" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="unit-modal-label">
+        <div class="unit-modal-backdrop absolute inset-0 bg-black/50 backdrop-blur-sm" data-modal-close=""></div>
+        <div class="relative w-full max-w-3xl bg-white rounded-2xl shadow-2xl overflow-hidden max-h-[85vh] flex flex-col">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100 bg-white flex-shrink-0">
+                <h5 class="text-lg font-bold text-gray-900 mb-0" id="unit-modal-label">
+                    Unit Skema: <span class="nama-skema text-[#C0371B]" id="modal-skema-name">Juru Las Smaw-Gtaw 6G Up/PF</span>
+                </h5>
+                <button type="button" class="inline-flex items-center justify-center w-8 h-8 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors" data-modal-close="" aria-label="Tutup">
+                    <svg class="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="flex-1 overflow-y-auto bg-white">
+                <table class="cert-unit-table w-full text-left border-collapse" id="unit-skema-table">
+                    <thead>
+                        <tr class="bg-[#1F2937] sticky top-0 z-10">
+                            <th class="px-4 py-3 text-xs font-semibold uppercase tracking-wide text-white">Kode Unit</th>
+                            <th class="px-4 py-3 text-xs font-semibold uppercase tracking-wide text-white">Nama</th>
+                        </tr>
+                    </thead>
+                    <tbody class="table-sub-bidang" id="modal-unit-tbody">
+                        <tr>
+                            <td class="cert-unit-empty" colspan="2">Skema tidak memiliki unit kompetensi.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gold Divider Bar -->
+    <div class="bg-[#EEBE6A] h-2 w-full"></div>
+
+    <!-- Footer -->
+    <footer class="bnsp-footer text-white text-sm">
+        <div class="pt-12">
+            <div class="w-full px-4 md:px-12">
+                <div class="flex flex-col lg:flex-row gap-y-8 justify-between">
+                    <!-- Left Column: White BNSP Logo & Social Icons -->
+                    <div class="w-full lg:w-1/2 lg:pr-12">
+                        <a href="https://bnsp.go.id/" target="_blank" rel="noopener noreferrer" class="inline-block mb-6" aria-label="Logo BNSP">
+                            <img id="footer-bnsp-logo" class="w-48 h-auto object-contain" src="./index_files/LOGO-BNSP-WHITE-0c50cd871b5ae3cb97c16a32d9841291.webp" alt="Logo BNSP" width="300" height="114" onerror="handleBnspLogoFallback(this, 'white')">
+                            <span class="bnsp-svg-fallback hidden items-center" aria-label="Logo BNSP">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 110" width="192" height="60" role="img" aria-label="BNSP Badan Nasional Sertifikasi Profesi">
+                                    <g transform="translate(8,8)">
+                                        <rect x="6" y="16" width="52" height="46" rx="2" fill="#FFFFFF"></rect>
+                                        <circle cx="32" cy="30" r="8" fill="#FACC15"></circle>
+                                        <path d="M5,32 L32,56 L78,4 L74,0 L32,44 L14,25 Z" fill="#EF4444"></path>
+                                        <path d="M4,86 C14,68 24,56 38,56 C52,56 58,64 58,76 L50,76 C50,67 45,63 36,63 C25,63 17,74 10,88 Z" fill="#FBBF24"></path>
+                                    </g>
+                                    <text x="98" y="66" font-family="Georgia, 'Times New Roman', serif" font-size="56" font-weight="400" fill="#FFFFFF" letter-spacing="2">BNSP</text>
+                                    <text x="98" y="92" font-family="Arial, Helvetica, sans-serif" font-size="14.2" font-weight="700" fill="#FFFFFF" letter-spacing="0.4">BADAN NASIONAL SERTIFIKASI PROFESI</text>
+                                </svg>
+                            </span>
+                        </a>
+                        <p class="text-justify leading-relaxed pb-4 text-gray-200">
+                            Badan Nasional Sertifikasi Profesi yang selanjutnya disingkat BNSP adalah lembaga independen yang dibentuk untuk melaksanakan sertifikasi kompetensi kerja.
+                        </p>
+                        <div class="mb-8">
+                            <ul class="flex flex-wrap gap-2.5">
+                                <li>
+                                    <a href="https://www.facebook.com/bnsp.official" target="_blank" rel="noopener noreferrer" aria-label="Facebook BNSP" class="flex items-center justify-center w-11 h-11 text-[#d2173f] rounded-md bg-transparent border border-[#d2173f] hover:text-white hover:bg-[#EEBE6A] hover:border-transparent transition-all duration-300">
+                                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"></path>
+                                        </svg>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.instagram.com/bnsp_official" target="_blank" rel="noopener noreferrer" aria-label="Instagram BNSP" class="flex items-center justify-center w-11 h-11 text-[#d2173f] rounded-md bg-transparent border border-[#d2173f] hover:text-white hover:bg-[#EEBE6A] hover:border-transparent transition-all duration-300">
+                                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path>
+                                        </svg>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://x.com/BnspRI" target="_blank" rel="noopener noreferrer" aria-label="X BNSP" class="flex items-center justify-center w-11 h-11 text-white rounded-md bg-transparent border border-[#d2173f] hover:text-white hover:bg-[#EEBE6A] hover:border-transparent transition-all duration-300">
+                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
+                                        </svg>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Kontak Info -->
+                    <div class="w-full lg:w-1/3 text-left lg:text-right">
+                        <h4 class="text-lg font-semibold mb-4 text-white">Kontak Info</h4>
+                        <ul class="space-y-2 text-gray-200">
+                            <li>Jl. MT Haryono Kav. 52 Jakarta Selatan, Indonesia 12780</li>
+                            <li>Telp: 021-26966525</li>
+                            <li>
+                                Nomor WA Call Center:
+                                <a href="https://wa.me/6281288887014" target="_blank" rel="noopener noreferrer" class="text-[#EEBE6A] hover:underline font-medium">
+                                    0812 8888 7014
+                                </a>
+                            </li>
+                            <li>Email: <a href="mailto:admin@bnsp.go.id" class="hover:underline">admin@bnsp.go.id</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="py-4">
+            <div class="px-4 md:px-12 w-full flex flex-col md:flex-row justify-center items-center text-sm pt-[18px] pb-[20px] border-t-4" style="border-color: #EEBE6A;">
+                <p class="text-[#EEBE6A] font-medium">Copyright © 2026 bnsp.go.id</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Multi-tier fallback for BNSP logo so it NEVER disappears even offline
+        const BNSP_LOGO_SOURCES = {
+            dark: [
+                'https://upload.wikimedia.org/wikipedia/commons/0/03/LogoBNSP.png'
+            ],
+            white: []
+        };
+
+        function handleBnspLogoFallback(img, variant) {
+            const list = BNSP_LOGO_SOURCES[variant] || [];
+            const idx = parseInt(img.getAttribute('data-fallback-idx') || '0', 10);
+            if (idx < list.length) {
+                img.setAttribute('data-fallback-idx', String(idx + 1));
+                img.src = list[idx];
+            } else {
+                img.style.display = 'none';
+                const fallbackSvg = img.nextElementSibling;
+                if (fallbackSvg && fallbackSvg.classList.contains('bnsp-svg-fallback')) {
+                    fallbackSvg.classList.remove('hidden');
+                    fallbackSvg.classList.add('inline-flex');
+                }
+            }
+        }
+        window.handleBnspLogoFallback = handleBnspLogoFallback;
+
+        // Grounded Certificate Records from uploaded index.html
+        const CERTIFICATES = [
+            {
+                blanko: '11112073',
+                nama: 'Muh. Firman',
+                lsp: 'Ppsdm Esdm Pengembangan Las',
+                masaBerlaku: '20-11-2026 s/d 20-11-2029',
+                durasi: '(3 Tahun)',
+                status: 'Berlaku',
+                skema: 'Juru Las Smaw-Gtaw 6G Up/PF',
+                units: []
+            },
+            {
+                blanko: '0023359',
+                nama: 'Gebi Riza Efendi',
+                lsp: 'Ppsdm Esdm Pengembangan Las',
+                masaBerlaku: '2026-07-23 s/d 2029-07-23',
+                durasi: '(3 Tahun)',
+                status: 'Berlaku',
+                skema: 'Juru Las Smaw-Gtaw 6G Up/PF',
+                units: []
+            },
+            {
+                blanko: '12121130',
+                nama: 'Samsuri Sidik',
+                lsp: 'Industri Logam Mesin Nasional',
+                masaBerlaku: '2024-02-08 s/d 2027-02-08',
+                durasi: '(3 Tahun)',
+                status: 'Berlaku',
+                skema: 'PLATE WELDER',
+                units: []
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const headerSticky = document.getElementById('header-sticky');
+            window.addEventListener('scroll', function () {
+                if (headerSticky) {
+                    headerSticky.classList.toggle('sticky', window.scrollY >= 40);
+                }
+            }, { passive: true });
+
+            const loginBtn = document.getElementById('login-dropdown-btn');
+            const loginMenu = document.getElementById('login-dropdown-menu');
+            const loginIcon = document.getElementById('login-dropdown-icon');
+
+            if (loginBtn && loginMenu) {
+                loginBtn.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    const isHidden = loginMenu.classList.toggle('hidden');
+                    loginBtn.setAttribute('aria-expanded', String(!isHidden));
+                    if (loginIcon) loginIcon.classList.toggle('rotate-180', !isHidden);
+                });
+                document.addEventListener('click', function () {
+                    loginMenu.classList.add('hidden');
+                    loginBtn.setAttribute('aria-expanded', 'false');
+                    if (loginIcon) loginIcon.classList.remove('rotate-180');
+                });
+            }
+
+            const sidebarToggle = document.getElementById('sidebar-toggle');
+            const closeSidebarBtn = document.getElementById('close-sidebar-btn');
+            const mobileSidebar = document.getElementById('mobile-sidebar');
+            const mobileOverlay = document.getElementById('mobile-overlay');
+
+            function openSidebar() {
+                if (!mobileSidebar || !mobileOverlay) return;
+                document.body.style.overflow = 'hidden';
+                mobileOverlay.classList.remove('hidden');
+                requestAnimationFrame(() => {
+                    mobileOverlay.classList.remove('opacity-0');
+                });
+                mobileSidebar.classList.remove('translate-x-full');
+            }
+
+            function closeSidebar() {
+                if (!mobileSidebar || !mobileOverlay) return;
+                mobileSidebar.classList.add('translate-x-full');
+                mobileOverlay.classList.add('opacity-0');
+                document.body.style.overflow = '';
+                setTimeout(() => {
+                    mobileOverlay.classList.add('hidden');
+                }, 300);
+            }
+
+            if (sidebarToggle) sidebarToggle.addEventListener('click', openSidebar);
+            if (closeSidebarBtn) closeSidebarBtn.addEventListener('click', closeSidebar);
+            if (mobileOverlay) mobileOverlay.addEventListener('click', closeSidebar);
+
+            document.querySelectorAll('.sidebar-dropdown-toggle').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const targetId = btn.getAttribute('data-target');
+                    const iconId = btn.getAttribute('data-toggle-icon');
+                    const target = document.getElementById(targetId);
+                    const icon = document.getElementById(iconId);
+                    if (!target) return;
+                    const willOpen = target.classList.contains('hidden');
+                    target.classList.toggle('hidden');
+                    target.classList.toggle('flex', willOpen);
+                    btn.setAttribute('aria-expanded', String(willOpen));
+                    if (icon) icon.classList.toggle('rotate-45', willOpen);
+                });
+            });
+
+            const toggleInfoBtn = document.getElementById('toggle-info-btn');
+            const toggleInfoLabel = document.getElementById('toggle-info-label');
+            const infoCallouts = document.getElementById('info-callouts');
+
+            if (toggleInfoBtn && infoCallouts && toggleInfoLabel) {
+                toggleInfoBtn.addEventListener('click', function () {
+                    const isHidden = infoCallouts.classList.toggle('hidden');
+                    toggleInfoLabel.textContent = isHidden
+                        ? 'Tampilkan Informasi Sistem Verifikasi'
+                        : 'Sembunyikan Informasi Sistem Verifikasi';
+                });
+            }
+
+            const unitModal = document.getElementById('unit-modal');
+            const openUnitModalBtn = document.getElementById('open-unit-modal-btn');
+            const modalSkemaName = document.getElementById('modal-skema-name');
+            const modalUnitTbody = document.getElementById('modal-unit-tbody');
+            let currentCert = CERTIFICATES[0];
+
+            function openUnitModal() {
+                if (!unitModal) return;
+                modalSkemaName.textContent = currentCert.skema;
+                if (!currentCert.units || currentCert.units.length === 0) {
+                    modalUnitTbody.innerHTML = '<tr><td class="cert-unit-empty" colspan="2">Skema tidak memiliki unit kompetensi.</td></tr>';
+                } else {
+                    modalUnitTbody.innerHTML = currentCert.units.map(function (u) {
+                        return '<tr><td class="px-4 py-3 text-sm font-mono text-gray-800">' + u.kode + '</td><td class="px-4 py-3 text-sm text-gray-700">' + u.nama + '</td></tr>';
+                    }).join('');
+                }
+                unitModal.classList.remove('hidden');
+                unitModal.classList.add('flex');
+                unitModal.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeUnitModal() {
+                if (!unitModal) return;
+                unitModal.classList.add('hidden');
+                unitModal.classList.remove('flex');
+                unitModal.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+            }
+
+            if (openUnitModalBtn) openUnitModalBtn.addEventListener('click', openUnitModal);
+            document.querySelectorAll('[data-modal-close]').forEach(function (el) {
+                el.addEventListener('click', closeUnitModal);
+            });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    closeUnitModal();
+                    closeSidebar();
+                }
+            });
+
+            const searchForm = document.getElementById('cert-search-form');
+            const searchInput = document.getElementById('nomor_blanko_or_sertifikat');
+            const searchError = document.getElementById('cert-search-error');
+            const searchBtn = document.getElementById('search-submit-btn');
+            const stateLoading = document.getElementById('state-loading');
+            const stateNotFound = document.getElementById('state-not-found');
+            const stateResult = document.getElementById('state-result');
+            const restoreBtn = document.getElementById('restore-default-btn');
+            let searchTimer = null;
+
+            function showState(name) {
+                stateLoading.classList.add('hidden');
+                stateNotFound.classList.add('hidden');
+                stateResult.classList.add('hidden');
+                if (name === 'loading') stateLoading.classList.remove('hidden');
+                if (name === 'not-found') stateNotFound.classList.remove('hidden');
+                if (name === 'result') stateResult.classList.remove('hidden');
+            }
+
+            function renderCertificate(cert) {
+                currentCert = cert;
+                document.getElementById('cert-blanko').textContent = cert.blanko;
+                document.getElementById('cert-nama').textContent = cert.nama;
+                document.getElementById('cert-lsp').textContent = cert.lsp;
+                document.getElementById('cert-masa').innerHTML = cert.masaBerlaku + '<br><span class="cert-duration">' + cert.durasi + '</span>';
+                document.getElementById('cert-status').textContent = cert.status;
+                document.getElementById('cert-skema').textContent = cert.skema;
+            }
+
+            function performSearch(query) {
+                const trimmed = (query || '').trim();
+                searchError.textContent = '';
+                searchInput.setAttribute('aria-invalid', 'false');
+
+                if (!trimmed) {
+                    searchError.textContent = 'Mohon masukkan Nomor Blanko atau Nomor Sertifikat terlebih dahulu.';
+                    searchInput.setAttribute('aria-invalid', 'true');
+                    searchInput.focus();
+                    return;
+                }
+
+                if (searchTimer) clearTimeout(searchTimer);
+                searchBtn.setAttribute('aria-busy', 'true');
+                showState('loading');
+
+                searchTimer = setTimeout(function () {
+                    searchBtn.setAttribute('aria-busy', 'false');
+                    const q = trimmed.toLowerCase();
+                    const found = CERTIFICATES.find(function (c) {
+                        return c.blanko.toLowerCase() === q || c.nama.toLowerCase() === q;
+                    });
+                    if (found) {
+                        renderCertificate(found);
+                        showState('result');
+                    } else {
+                        showState('not-found');
+                    }
+                }, 450);
+            }
+
+            if (searchForm) {
+                searchForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    performSearch(searchInput.value);
+                });
+            }
+
+            if (restoreBtn) {
+                restoreBtn.addEventListener('click', function () {
+                    searchInput.value = '11112073';
+                    renderCertificate(CERTIFICATES[0]);
+                    showState('result');
+                    searchError.textContent = '';
+                });
+            }
+        });
+    </script>
+
+</body></html>
